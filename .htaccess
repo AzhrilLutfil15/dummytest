@@ -1,0 +1,11 @@
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /dummytest/
+
+    # Arahkan semua request ke folder public
+    RewriteCond %{REQUEST_URI} !^/dummytest/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
